@@ -1,0 +1,155 @@
+.board {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  overflow-x: auto !important; /* Force horizontal scroll */
+  overflow-y: hidden;
+  background: #f5f7fa;
+  position: relative;
+}
+
+/* Scrollbar styling - make it more visible */
+.board::-webkit-scrollbar {
+  height: 12px;
+}
+
+.board::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 6px;
+  margin: 0 24px;
+}
+
+.board::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 6px;
+  border: 2px solid #e0e0e0;
+}
+
+.board::-webkit-scrollbar-thumb:hover {
+  background: #5568d3;
+}
+
+/* Add Column Container */
+.add-column-container {
+  flex-shrink: 0;
+  width: 300px;
+  align-self: flex-start;
+}
+
+.btn-add-column {
+  width: 100%;
+  padding: 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border: 2px dashed #667eea;
+  border-radius: 8px;
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-add-column:hover {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: #5568d3;
+  transform: translateY(-2px);
+}
+
+.add-column-form {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-column-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+
+.add-column-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.add-column-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-add-column-confirm {
+  flex: 1;
+  padding: 8px 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-add-column-confirm:hover {
+  background: #5568d3;
+}
+
+.btn-add-column-cancel {
+  padding: 8px 12px;
+  background: #f0f0f0;
+  color: #666;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-add-column-cancel:hover {
+  background: #e0e0e0;
+}
+
+/* Drag Overlay Styles - Ensure card follows cursor */
+body {
+  cursor: inherit;
+}
+
+/* Style for items being dragged */
+.task-card[style*="opacity: 0.3"] {
+  opacity: 0.4 !important;
+  background: #f0f0f0;
+}
+
+/* Drag overlay container - critical positioning fix for Electron */
+[role="presentation"] {
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9999 !important;
+}
+
+/* Ensure all children also have pointer-events: none */
+[role="presentation"] * {
+  pointer-events: none !important;
+}
+
+/* Enhanced drag overlay card appearance */
+[role="presentation"] .task-card {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  border: 2px solid #667eea;
+  background: white;
+  cursor: grabbing !important;
+  transform: rotate(3deg) scale(1.08);
+  pointer-events: none;
+}

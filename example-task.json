@@ -1,0 +1,7 @@
+{
+  "columnId": 2,
+  "title": "Example: Implement new feature",
+  "description": "This is an example task file that can be imported by the AI assistant.\n\nSteps:\n1. Design the feature\n2. Write the code\n3. Test thoroughly\n4. Deploy to production",
+  "priority": "high",
+  "tags": ["example", "feature", "documentation"]
+}

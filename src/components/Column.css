@@ -1,0 +1,158 @@
+.column {
+  background: #ebecf0;
+  border-radius: 8px;
+  width: 300px;
+  min-width: 300px;
+  flex-shrink: 0; /* Prevent columns from shrinking */
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  position: relative; /* Ensure proper positioning for droppable */
+}
+
+.column-over {
+  background: #dfe1e6;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: scale(1.02);
+}
+
+.column-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.column-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: text;
+  flex: 1;
+}
+
+.column-name-input {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  padding: 4px 8px;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  background: white;
+  outline: none;
+}
+
+.column-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.task-count {
+  background: #fff;
+  color: #666;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.column-menu-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.column-menu-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.column-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.column-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #333;
+}
+
+.column-menu button:hover {
+  background: #f5f5f5;
+}
+
+.column-menu button.btn-delete {
+  color: #dc3545;
+}
+
+.column-menu button.btn-delete:hover {
+  background: #fee;
+}
+
+.column-tasks {
+  flex: 1;
+  padding: 0 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 200px; /* Ensure enough drop zone space even when empty */
+}
+
+.column-tasks::-webkit-scrollbar {
+  width: 6px;
+}
+
+.column-tasks::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.column-tasks::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.btn-add-task {
+  margin: 8px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  color: #666;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-add-task:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
